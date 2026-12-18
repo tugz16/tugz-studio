@@ -26,6 +26,14 @@ const config: NextConfig = {
     deviceSizes: [375, 430, 640, 768, 1024, 1280, 1536, 1920, 2560],
     localPatterns: [{ pathname: "/branding/**" }, { pathname: "/games/**" }, { pathname: "/images/**" }, { pathname: "/videos/**" }],
   },
+  // Card Royale is a static web app in public/card-royale; its files use relative paths,
+  // so the short link must land on the real index.html.
+  async redirects() {
+    return [
+      { source: "/card-royale", destination: "/card-royale/index.html", permanent: false },
+      { source: "/card-royale/", destination: "/card-royale/index.html", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
